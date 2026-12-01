@@ -1,5 +1,4 @@
-import {Expression, model, Schema} from 'mongoose';
-import {partial} from "zod/mini";
+import {model, Schema} from 'mongoose';
 import {IUser} from "../interfaces/user.interface";
 import {Gender, Provider} from "../../../common/lib/enum";
 
@@ -20,7 +19,7 @@ const userSchema = new Schema<IUser>({
         },
         password: {
             type: String,
-            required: function (this:IUser) {
+            required: function (this: IUser) {
                 return this.provider === Provider.LOCAL;
             },
 
@@ -43,12 +42,15 @@ const userSchema = new Schema<IUser>({
         },
         provider: {
             type: Number,
-            default: Provider.LOCAL ,
-            enum: Provider ,
+            default: Provider.LOCAL,
+            enum: Provider,
         },
         twoStepVerification: {
             type: Boolean,
             default: false,
+        },
+        profilePicPath: {
+            type: String,
         }
     },
     {

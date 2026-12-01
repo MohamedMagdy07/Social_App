@@ -1,6 +1,6 @@
 import postRepository from "../repository/post.repository";
 import type {CreatePostDto, UpdatePostDto} from "../dto";
-import {notPostOwner, postNotFound} from "../error";
+import {notPostOwner, postNotFound, postsNotFound} from "../error";
 
 export class PostService {
 
@@ -9,11 +9,15 @@ export class PostService {
     }
 
     async getAllPosts() {
-        return await postRepository.getAllPosts();
+        const posts =  await postRepository.getAllPosts();
+        if(!posts) throw postsNotFound;
+        return posts ;
     }
 
     async getMyPosts(userId: string) {
-        return await postRepository.getPostsByUser(userId);
+        const posts = await postRepository.getPostsByUser(userId);
+        if(!posts) throw postsNotFound;
+        return posts ;
     }
 
     async getPostById(id: string) {

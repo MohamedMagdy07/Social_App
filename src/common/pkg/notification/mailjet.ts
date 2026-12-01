@@ -1,5 +1,5 @@
 import Mailjet from 'node-mailjet';
-import {IMailProvider} from "./interface";
+import {INotificationProvider} from "./interface";
 
 interface IMailJetConfig{
     apiKey:string;
@@ -8,7 +8,7 @@ interface IMailJetConfig{
     fromName:string;
 }
 
-export class MailjetProvider implements IMailProvider {
+export class MailjetProvider implements INotificationProvider {
 
     private client:Mailjet;
     private readonly fromEmail ;
@@ -24,7 +24,7 @@ export class MailjetProvider implements IMailProvider {
     }
 
 
-    async send(email:string, subject:string, body:string) {
+    async send(to:string, title:string, body:string) {
         try {
             await this.client.post('send', {version: 'v3.1'}).request({
                 Messages: [
@@ -35,10 +35,10 @@ export class MailjetProvider implements IMailProvider {
                         },
                         To: [
                             {
-                                Email: email,
+                                Email: to,
                             },
                         ],
-                        Subject: subject,
+                        Subject: title,
                         HTMLPart:body
                     },
                 ],

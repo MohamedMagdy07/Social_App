@@ -1,6 +1,8 @@
 import {env} from "../config/env";
-import {MailjetProvider} from "../../pkg/email/mailjet";
-import {NodeMailerProvider} from "../../pkg/email/nodemailer";
+import {MailjetProvider} from "../../pkg/notification/mailjet";
+import {NodeMailerProvider} from "../../pkg/notification/nodemailer";
+import {FirebaseProvider} from "../../pkg/notification/firebase";
+import * as fs from "node:fs";
 
 export const mailjetProvider = new MailjetProvider({
     apiKey: env.mailjet.key,
@@ -17,4 +19,9 @@ export const nodemailerProvider = new NodeMailerProvider({
     pass: env.nodemailer.password,
     fromEmail: env.nodemailer.fromName,
     fromName: env.nodemailer.fromName,
+});
+
+const firebaseConfig = JSON.stringify(fs.readFileSync('src/common/lib/config/firebase.json'))
+export const firebaseProvider = new FirebaseProvider({
+
 });

@@ -1,6 +1,8 @@
+import {Types} from "mongoose";
+
 export interface IComment {
     content: string;
-    userId: string;
-    postId: string;
+    userId: Types.ObjectId;
+    postId: Types.ObjectId;
     isDeleted?: boolean;
 }

@@ -27,6 +27,11 @@ const schema = z.object(
         REDIS_PORT: z.string().default('6379'),
         REDIS_PASSWORD: z.string(),
 
+        S3_BUCKET_NAME: z.string(),
+        S3_ACCESS_KEY: z.string(),
+        S3_SECRET_KEY: z.string(),
+        S3_REGION: z.string(),
+
     }
 )
 
@@ -61,5 +66,11 @@ export const env = {
     google: {
         webClientId: parsed.GOOGLE_OAUTH_WEB_CLIENT_ID,
         clientSecret: parsed.GOOGLE_OAUTH_CLIENT_SECRET,
+    },
+    aws:{
+        bucket : parsed.S3_BUCKET_NAME,
+        accessKey: parsed.S3_ACCESS_KEY,
+        secretKey: parsed.S3_SECRET_KEY,
+        region: parsed.S3_REGION,
     }
 }

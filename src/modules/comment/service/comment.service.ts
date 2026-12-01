@@ -1,6 +1,6 @@
 import commentRepository from "../repository/comment.repository";
 import type {CreateCommentDto, UpdateCommentDto} from "../dto";
-import {commentNotFound, notCommentOwner} from "../error";
+import {commentNotFound, commentsNotFound, notCommentOwner} from "../error";
 import {postNotFound} from "../../post/error";
 import postRepository from "../../post/repository/post.repository";
 
@@ -17,11 +17,15 @@ export class CommentService {
     }
 
     async getCommentsByPost(postId: string) {
-        return await commentRepository.getCommentsByPost(postId);
+        const comments = await commentRepository.getCommentsByPost(postId);
+        if (!comments) throw commentsNotFound
+        return comments
     }
 
     async getMyComments(userId: string) {
-        return await commentRepository.getCommentsByUser(userId);
+        const comments = await commentRepository.getCommentsByUser(userId);
+        if (!comments) throw commentsNotFound
+        return comments
     }
 
     async updateComment(id: string, dto: UpdateCommentDto, userId: string) {

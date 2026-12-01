@@ -10,6 +10,6 @@ export interface IUser {
     isDeleted?:boolean;
     isVerified?:boolean;
     dateOfBirth?:Date;
-    twoStepVerification:boolean
-
+    twoStepVerification?:boolean;
+    profilePicPath:string;
 }

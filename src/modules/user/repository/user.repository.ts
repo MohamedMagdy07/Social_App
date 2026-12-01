@@ -3,7 +3,7 @@ import {IUser} from "../interfaces/user.interface";
 import {QueryFilter, Types} from "mongoose";
 import {DBAbstract} from "../../../common/lib/db/db.abstract";
 
-class UserRepository extends DBAbstract<IUser> {
+export class UserRepository extends DBAbstract<IUser> {
 
     constructor() {
         super(User);

@@ -8,7 +8,7 @@ export abstract class DBAbstract<T> {
         return this.model.create(data);
     }
 
-    async update(filter: QueryFilter<T>, data: Partial<T>, options: QueryOptions<T>) {
+    async update(filter: QueryFilter<T>, data: Partial<T>, options?: QueryOptions<T>) {
         return await this.model.findOneAndUpdate(filter, data, options);
     }
 

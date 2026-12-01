@@ -7,8 +7,8 @@ import authRepository from "../repository/auth.repository";
 import {comparePassword, hashPassword} from "../utils/password.hashing";
 import {generateToken, verifyRefreshToken} from "../utils/token";
 import {generateOTP} from "../../../common/pkg/utils/OtpGenerator";
-import {IMailProvider} from "../../../common/pkg/email/interface";
-import {mailjetProvider} from "../../../common/lib/email/init";
+import {INotificationProvider} from "../../../common/pkg/notification/interface";
+import {mailjetProvider} from "../../../common/lib/notification/init";
 import crypto from "crypto";
 import {IUserPayload} from "../../../common/lib/interfaces/userPayload.interface";
 import {cacheProvider} from "../../../common/lib/cache/init";
@@ -18,7 +18,7 @@ import {convertToMs, Time} from "../../../common/pkg/utils/TimeConversion";
 
 export class AuthService {
 
-    private readonly mailProvider: IMailProvider = mailjetProvider;
+    private readonly mailProvider: INotificationProvider = mailjetProvider;
 
     constructor() {
     }

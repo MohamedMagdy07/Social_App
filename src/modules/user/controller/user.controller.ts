@@ -1,5 +1,5 @@
-import { Request, Response, NextFunction } from "express";
-import userService, { UserService } from "../service/user.service";
+import {NextFunction, Request, Response} from "express";
+import userService, {UserService} from "../service/user.service";
 
 export class UserController {
     private userService: UserService = userService;
@@ -16,10 +16,15 @@ export class UserController {
             next(err);
         }
     };
+
+    uploadProfilePic = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+        try{
+            await this.userService.uploadProfilePic(req.file as Express.Multer.File,req.user!.id!);
+            res.json({message:"Profile picture uploaded successfully",success:true})
+        }catch (error){
+            next(error);
+        }
+    }
 }
 
-const userController = new UserController();
-export default userController;
-
-// Export standalone function for compatibility with existing imports
-export const getALlUsers = userController.getAllUsers;
+export default new UserController();

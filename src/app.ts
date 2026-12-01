@@ -7,6 +7,7 @@ import {authRouter} from "./modules/auth/auth.route";
 import {userRouter} from "./modules/user/user.route";
 import {postRouter} from "./modules/post/post.route";
 import {commentRouter} from "./modules/comment/comment.route";
+import {notificationRouter} from "./modules/notification/notification.route";
 
 
 export function createApp(){
@@ -18,11 +19,11 @@ export function createApp(){
     app.use('/users', userRouter);
     app.use('/posts', postRouter);
     app.use('/comments', commentRouter);
+    app.use('/notifications', notificationRouter);
 
     app.use(globalErrorHandler);
     return app;
 }
 
-
-// I did add a lot of functionality, but I may or mayn't be able to finish it.
-// I wish for you to wait for me to finish all the requirement as soon as possible
+// I still didn't apply Dependency Injection and couldn't use AWS service with no account so far
+// I don't really know what else I've missed, but I will keep updating the project ASAP
