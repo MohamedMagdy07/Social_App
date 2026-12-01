@@ -13,7 +13,7 @@ import crypto from "crypto";
 import {IUserPayload} from "../../../common/lib/interfaces/userPayload.interface";
 import {cacheProvider} from "../../../common/lib/cache/init";
 import {AppError} from "../../../common/pkg/error/error";
-import {convertToMs, Time} from "../../../common/pkg/utils/TimeConversion";
+import {convertToSeconds, Time} from "../../../common/pkg/utils/TimeConversion";
 
 
 export class AuthService {
@@ -24,7 +24,8 @@ export class AuthService {
     }
 
     async login(loginDto: LoginDto) {
-        let cachedTries = await cacheProvider.get(`login-tries:${loginDto.email}`);// "0"
+        const loginTriesKey = `login-tries:${loginDto.email}`;
+        let cachedTries = await cacheProvider.get(loginTriesKey);
         if (cachedTries === '0') throw new AppError('Too Many Requests To Login', 429);
         const user = await authRepository.findUserByEmail(loginDto.email);
         if (!user) throw userNotExists;
@@ -32,15 +33,17 @@ export class AuthService {
         if (!user.password) throw wrongPassword;
 
         const isPasswordMatch = await comparePassword(loginDto.password, user.password);
-        if (!isPasswordMatch) throw wrongPassword;
+        if (!isPasswordMatch) {
+            const cachedTTL = await cacheProvider.getTtl(loginTriesKey);
+            cachedTries = cachedTries ?? '4';
+            const ttl = cachedTTL > 0 ? cachedTTL : 180;
+            await cacheProvider.set(loginTriesKey, String(Number(cachedTries) - 1), ttl);
+            throw wrongPassword;
+        }
+        await cacheProvider.delete(loginTriesKey);
         const jti = crypto.randomUUID()
 
-        await cacheProvider.set(`refreshToken:${jti}`, jti, convertToMs(7, Time.DAYS));
-
-        let cachedTTL = await cacheProvider.getTtl(`login-tries:${loginDto.email}`);
-        cachedTries = cachedTries ?? '5';
-        const ttl = cachedTTL == -2 ? convertToMs(3, Time.MINUTES) : cachedTTL;
-        await cacheProvider.set(`login-tries:${loginDto.email}`, String(+cachedTries - 1), ttl);
+        await cacheProvider.set(`refreshToken:${jti}`, jti, convertToSeconds(7, Time.DAYS));
 
 
         const accessToken = await generateToken(
@@ -74,7 +77,7 @@ export class AuthService {
         const user = await userRepository.getOne({email:sendOtpDto.email,isDeleted:false});
         if (!user) throw userNotExists;
         const code = generateOTP();
-        await cacheProvider.set(`otp:${user.email}`, code, convertToMs(5, Time.MINUTES));
+        await cacheProvider.set(`otp:${user.email}`, code, convertToSeconds(5, Time.MINUTES));
         await this.mailProvider.send(user.email, 'new OTP', `<h1>Your new OTP is ${code}</h1>`);
     }
 
@@ -113,7 +116,7 @@ export class AuthService {
         const jti = crypto.randomUUID();
 
         await cacheProvider.delete(`refreshToken:${tokenId}`);
-        await cacheProvider.set(`refreshToken:${jti}`, jti, convertToMs(7, Time.DAYS));
+        await cacheProvider.set(`refreshToken:${jti}`, jti, convertToSeconds(7, Time.DAYS));
 
         const accessToken = await generateToken(
             {

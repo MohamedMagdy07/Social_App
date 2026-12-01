@@ -31,7 +31,7 @@ const schema = z.object(
         S3_ACCESS_KEY: z.string(),
         S3_SECRET_KEY: z.string(),
         S3_REGION: z.string(),
-
+        FIREBASE_SERVICE_ACCOUNT_JSON:z.json(),
     }
 )
 
@@ -72,5 +72,8 @@ export const env = {
         accessKey: parsed.S3_ACCESS_KEY,
         secretKey: parsed.S3_SECRET_KEY,
         region: parsed.S3_REGION,
+    },
+    firebase:{
+        serviceAccount:parsed.FIREBASE_SERVICE_ACCOUNT_JSON,
     }
 }

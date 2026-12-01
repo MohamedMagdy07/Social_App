@@ -23,3 +23,7 @@ export function convertToMs(value: number, unit: Time): number {
             throw new Error("Invalid unit. Please use 'days', 'hours', 'minutes', or 'seconds'.");
     }
 }
+
+export function convertToSeconds(value: number, unit: Time): number {
+    return convertToMs(value, unit) / 1000;
+}

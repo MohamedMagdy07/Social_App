@@ -21,7 +21,5 @@ export const nodemailerProvider = new NodeMailerProvider({
     fromName: env.nodemailer.fromName,
 });
 
-const firebaseConfig = JSON.stringify(fs.readFileSync('src/common/lib/config/firebase.json'))
-export const firebaseProvider = new FirebaseProvider({
 
-});
+export const firebaseProvider = new FirebaseProvider(env.firebase.serviceAccount);
