@@ -1,7 +1,9 @@
 import {Types} from "mongoose";
 
 export interface IFriendList {
-    friends: string[]|Types.ObjectId[],
+    friendId: string|Types.ObjectId,
     createdAt:Date,
+    userId: string | Types.ObjectId;
+
 }
 

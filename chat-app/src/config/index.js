@@ -1,0 +1,6 @@
+export const config = {
+  port: process.env.PORT || 3000,
+  jwtSecret: process.env.JWT_SECRET || 'dev-secret-change-me',
+  jwtExpiresIn: '1d',
+  clientOrigin: process.env.CLIENT_ORIGIN || '*',
+};

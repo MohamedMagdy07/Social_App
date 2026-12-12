@@ -1,40 +1,45 @@
 import { z } from "zod";
+import {Gender} from "../../../common/lib/enum";
 
-export const registerDTO = z.object({
+export const RegisterSchema = z.object({
     email: z.string().email().toLowerCase().trim(),
     userName: z.string().trim().min(2).max(25),
     password: z.string().trim().min(6).max(16),
     dateOfBirth: z.date().optional(),
-    gender: z.enum(["male", "female"]).default("male"),
+    gender: z.enum(["male", "female"]).default("male")
+        .transform((gender) => gender === "male" ? Gender.MALE : Gender.FEMALE),
 }).strict();
 
-export type RegisterSchema = z.infer<typeof registerDTO>;
+export type RegisterDTO = z.infer<typeof RegisterSchema>;
 
-export const loginDTO = z.object({
+export const LoginSchema = z.object({
     email: z.string().email().toLowerCase().trim(),
     password: z.string().trim().min(6).max(16),
 }).strict();
 
-export type LoginSchema = z.infer<typeof loginDTO>;
+export type LoginDTO = z.infer<typeof LoginSchema>;
 
-export const verifyAccountDTO = z.object({
+export const VerifyAccountSchema = z.object({
     email: z.string().email().toLowerCase().trim(),
     code: z.string().trim().length(6),
 }).strict();
+export type VerifyAccountDTO = z.infer<typeof VerifyAccountSchema>;
 
-
-export const resetPasswordDTO = z.object({
+export const ResetPasswordSchema = z.object({
     email: z.string().email().toLowerCase().trim(),
     code: z.string().trim().length(6),
     newPassword: z.string().trim().min(6).max(16),
 }).strict();
-export const sendOTPDTO = z.object({
+export type ResetPasswordDTO = z.infer<typeof ResetPasswordSchema>;
+
+export const SendOTPSchema = z.object({
     email: z.string().email().toLowerCase().trim(),
 }).strict();
+export type SendOTPDTO = z.infer<typeof SendOTPSchema>;
 
-
-export const enable2StepVerificationDTO = z.object({
+export const Enable2StepVerificationSchema = z.object({
     email: z.string().email().toLowerCase().trim(),
     code: z.string().trim().length(6),
 }).strict();
+export type Enable2StepVerificationDTO = z.infer<typeof Enable2StepVerificationSchema>;
 

@@ -4,13 +4,13 @@ import {convertToMs, Time} from "../../../common/pkg/utils/TimeConversion";
 
 export const ACCESS_TOKEN_COOKIE_OPTIONS: CookieOptions = {
     httpOnly: true,
-    maxAge: convertToMs(1,Time.HOURS), // 1 hour in ms
+    maxAge: convertToMs(1,Time.HOURS),
     path: "/",
 };
 
 export const REFRESH_TOKEN_COOKIE_OPTIONS: CookieOptions = {
     httpOnly: true,
-    maxAge: convertToMs(7,Time.DAYS), // 1 hour in ms
+    maxAge: convertToMs(7,Time.DAYS),
     path: "/auth/refresh-token",
 };
 

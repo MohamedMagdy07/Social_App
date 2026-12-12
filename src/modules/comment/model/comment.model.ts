@@ -14,7 +14,7 @@ const commentSchema = new Schema<IComment>({
             ref: 'User',
             required: true,
         },
-        postId: {
+        parentCommentId: {
             type: Schema.Types.ObjectId,
             ref: 'Post',
             required: true,

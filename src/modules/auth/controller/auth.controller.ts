@@ -1,14 +1,15 @@
 import {NextFunction, Request, Response} from "express";
-import authService, {AuthService} from "../service/auth.service";
+import {TOKENS} from "../../../common/lib/di/tokens";
+import {inject, injectable} from "tsyringe";
+import type {AuthService} from "../service/auth.service";
 import {clearCookies, setCookies} from "../utils/cookies";
 import {AppError} from "../../../common/pkg/error/error";
 
 
-class AuthController {
-    private authService: AuthService = authService;
+@injectable()
+export class AuthController {
+    constructor(@inject(TOKENS.AuthService) private readonly authService: AuthService) {}
 
-    constructor() {
-    }
 
     register = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -29,6 +30,7 @@ class AuthController {
                 success: true,
                 data: {
                     accessToken: tokens.accessToken,
+                    user: tokens.user,
                 },
             });
         } catch (err) {
@@ -38,7 +40,7 @@ class AuthController {
 
     verifyAccount = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            await authService.verifyAccount(req.body);
+            await this.authService.verifyAccount(req.body);
             res.json({
                 message: "user verify successfully", success: true,
             })
@@ -100,5 +102,3 @@ class AuthController {
 
 }
 
-
-export default new AuthController();

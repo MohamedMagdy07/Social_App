@@ -6,6 +6,8 @@ export class FriendsRepository extends DBAbstract<IFriendList> {
     constructor() {
         super(Friend);
     }
-}
 
-export default new FriendsRepository();
+    async getForUser(userId: string) {
+        return Friend.find({$or: [{userId}, {friendId: userId}]}).lean();
+    }
+}

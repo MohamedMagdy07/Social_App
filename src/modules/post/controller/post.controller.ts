@@ -1,11 +1,11 @@
 import {NextFunction, Request, Response} from "express";
-import postService, {PostService} from "../service/post.service";
+import {TOKENS} from "../../../common/lib/di/tokens";
+import {inject, injectable} from "tsyringe";
+import type {PostService} from "../service/post.service";
 
-class PostController {
-    private postService: PostService = postService;
-
-    constructor() {
-    }
+@injectable()
+export class PostController {
+    constructor(@inject(TOKENS.PostService) private readonly postService: PostService) {}
 
     createPost = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -67,4 +67,3 @@ class PostController {
 
 }
 
-export default new PostController();

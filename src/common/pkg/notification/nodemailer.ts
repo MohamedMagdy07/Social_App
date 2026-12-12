@@ -39,7 +39,7 @@ export class NodeMailerProvider implements INotificationProvider{
                 from: `${this.fromName} : ${this.fromEmail}`,
                 to:to,
                 subject:title,
-                html: body, // HTML body
+                html: body,
             });
         } catch (err) {
             console.log(err);

@@ -10,7 +10,7 @@ interface UploadOptions {
 
 export function multerUpload(options: UploadOptions = {}) {
     const {
-        allowedTypes = ['image/png', 'image/jpeg'],
+        allowedTypes = ['image/png', 'image/jpeg','image/webp'],
         maxSizeMB = 10,
     } = options
     return multer({
@@ -36,4 +36,3 @@ export function uploadArray(fieldName: string, maxCount: number = 1,options?:Upl
     return multerUpload(options).array(fieldName, maxCount);
 }
 
-// I know after using the storageUnitConvert() function I should put the file in lib folder, but it's very small refactor todo

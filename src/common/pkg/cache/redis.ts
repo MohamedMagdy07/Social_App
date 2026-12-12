@@ -7,7 +7,7 @@ interface RedisConfig {
     password?: string;
 }
 
-class RedisCacheProvider implements ICacheProvider {
+export class RedisCacheProvider implements ICacheProvider {
     public redis: Redis;
 
     constructor(config: RedisConfig) {
@@ -53,6 +53,24 @@ class RedisCacheProvider implements ICacheProvider {
     async getTtl(key: string) {
         return await this.redis.ttl(key);
     }
+    setIsMember(key: string, value: string): Promise<number> {
+        return this.redis.sismember(key, value);
+    }
+
+    setMembers(key: string): Promise<string[]> {
+        return this.redis.smembers(key);
+    }
+
+    setAdd(key: string, value: string): Promise<number> {
+        return this.redis.sadd(key, value);
+    }
+
+    setRem(key: string, value: string): Promise<number> {
+        return this.redis.srem(key, value);
+    }
+
+    expire(key: string, ttl: number): Promise<number> {
+        return this.redis.expire(key, ttl);
+    }
 }
 
-export default RedisCacheProvider;

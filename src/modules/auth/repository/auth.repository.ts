@@ -1,6 +1,8 @@
 import { User } from "../../user/model/user.model";
+import {injectable} from "tsyringe";
 
-class AuthRepository {
+@injectable()
+export class AuthRepository {
     constructor() {}
 
     async findUserByEmail(email: string) {
@@ -21,4 +23,3 @@ class AuthRepository {
     }
 }
 
-export default new AuthRepository();

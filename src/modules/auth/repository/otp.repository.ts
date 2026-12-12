@@ -26,4 +26,4 @@ class OtpRepository {
 
 }
 
-export default new OtpRepository();
+export const otpRepository = new OtpRepository();

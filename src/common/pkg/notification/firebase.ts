@@ -24,3 +24,4 @@ export class FirebaseProvider implements INotificationProvider {
 
     }
 }
+

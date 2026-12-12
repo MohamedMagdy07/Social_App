@@ -2,8 +2,10 @@ import {Comment} from "../model/comment.model";
 import {IComment} from "../interfaces/comment.interface";
 import {QueryFilter} from "mongoose";
 import {DBAbstract} from "../../../common/lib/db/db.abstract";
+import {injectable} from "tsyringe";
 
-class CommentRepository extends DBAbstract<IComment> {
+@injectable()
+export class CommentRepository extends DBAbstract<IComment> {
 
     constructor() {
         super(Comment);
@@ -39,4 +41,3 @@ class CommentRepository extends DBAbstract<IComment> {
 
 }
 
-export default new CommentRepository();

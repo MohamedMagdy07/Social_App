@@ -1,9 +1,12 @@
-import {cacheProvider} from "./init";
+import {container} from "../di/container";
+import {TOKENS} from "../di/tokens";
+import type {ICacheProvider} from "../../pkg/cache/cache.interfaces";
 import {NextFunction, Request, Response} from "express";
 
 
 export function withCache(ttl = 600) {
     return async (req: Request, res: Response, next: NextFunction) => {
+        const cacheProvider = container.resolve<ICacheProvider>(TOKENS.CacheProvider);
 
         let key = `${req.method}:${req.originalUrl}`;
         const cached = await cacheProvider.get(key);

@@ -1,9 +1,12 @@
-import {cacheProvider} from "../cache/init";
+import {container} from "../di/container";
+import {TOKENS} from "../di/tokens";
+import type {ICacheProvider} from "../../pkg/cache/cache.interfaces";
 import {NextFunction, Request, Response} from "express";
 
 
 export function idempotency(ttl = 3600) {
     return async function (req: Request, res: Response, next: NextFunction) {
+        const cacheProvider = container.resolve<ICacheProvider>(TOKENS.CacheProvider);
         const idempotency = req.headers['idempotency-key'];
         let key = `${req.method}:${req.originalUrl}:${idempotency}`;
         const cached = await cacheProvider.get(key);

@@ -8,4 +8,12 @@ export interface ICacheProvider {
     delete(key: string): Promise<number>;
 
     getTtl(key: string): Promise<number>;
+
+    setAdd(key: string, value: string): Promise<number>;
+
+    setRem(key: string, value: string): Promise<number>;
+
+    setMembers(key: string): Promise<string[]>;
+
+    setIsMember(key: string, value: string): Promise<number>;
 }

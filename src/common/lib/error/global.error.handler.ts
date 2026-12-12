@@ -1,4 +1,4 @@
-import logger from "../../pkg/logger/logger";
+import {logger} from "../../pkg/logger/logger";
 import {Request,Response,NextFunction} from "express";
 import {AppError} from "../../pkg/error/error"
 
@@ -7,7 +7,6 @@ export async function globalErrorHandler(error:AppError, req:Request, res:Respon
     logger.error({
         error: error,
         stack: error.stack,
-        //correlationId: req.correlationId,
     })
 
     if (error.isOperationError) {

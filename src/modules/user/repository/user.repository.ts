@@ -2,7 +2,9 @@ import {User} from '../model/user.model';
 import {IUser} from "../interfaces/user.interface";
 import {QueryFilter, Types} from "mongoose";
 import {DBAbstract} from "../../../common/lib/db/db.abstract";
+import {injectable} from "tsyringe";
 
+@injectable()
 export class UserRepository extends DBAbstract<IUser> {
 
     constructor() {
@@ -10,10 +12,10 @@ export class UserRepository extends DBAbstract<IUser> {
     }
 
     async getAllUsers() {
-        return await User.find();
+        return await User.find({}, {password: 0});
     }
 
-    async getOne(filter:QueryFilter<IUser>) {
+    async findUserWithoutPassword(filter:QueryFilter<IUser>) {
         return await User.findOne(filter, {password: 0});
     }
 
@@ -26,4 +28,3 @@ export class UserRepository extends DBAbstract<IUser> {
 
 }
 
-export default new UserRepository();

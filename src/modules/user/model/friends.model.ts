@@ -2,10 +2,8 @@ import {model, Schema} from 'mongoose';
 import {IFriendList} from "../interfaces/friendlist.interface";
 
 const friendSchema = new Schema<IFriendList>({
-        friends: {
-            type:[{type:Schema.Types.ObjectId, ref:'User'}],
-            length:2
-        },
+        userId: {type: Schema.Types.ObjectId, ref: 'User', required: true},
+        friendId: {type: Schema.Types.ObjectId, ref: 'User', required: true},
     },
     {
         timestamps: {
@@ -15,4 +13,4 @@ const friendSchema = new Schema<IFriendList>({
         strict: true
     })
 
-export const Friend = model('Friend', friendSchema);
+export const Friend = model<IFriendList>('Friend', friendSchema);

@@ -2,6 +2,6 @@ import {Types} from "mongoose";
 
 export interface IPost {
     content: string;
-    userId: Types.ObjectId;
+    userId: string|Types.ObjectId;
     isDeleted?: boolean;
 }

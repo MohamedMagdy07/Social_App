@@ -15,7 +15,7 @@ export async function generateToken(
     return token;
 }
 
-export function verifyRefreshToken(token: string) {
+export function verifyToken(token: string) {
     return jwt.verify(token, env.jwt.secret);
 }
 

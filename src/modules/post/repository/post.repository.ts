@@ -2,8 +2,10 @@ import {Post} from "../model/post.model";
 import {IPost} from "../interfaces/post.interface";
 import {QueryFilter} from "mongoose";
 import {DBAbstract} from "../../../common/lib/db/db.abstract";
+import {injectable} from "tsyringe";
 
-class PostRepository extends DBAbstract<IPost> {
+@injectable()
+export class PostRepository extends DBAbstract<IPost> {
 
     constructor() {
         super(Post);
@@ -21,7 +23,7 @@ class PostRepository extends DBAbstract<IPost> {
         return await Post.findOne(filter);
     }
 
-    async findPostById(id: string) {
+    async findPostById(id?: string) {
         return await Post.findOne({_id: id, isDeleted: false});
     }
 
@@ -39,4 +41,3 @@ class PostRepository extends DBAbstract<IPost> {
 
 }
 
-export default new PostRepository();
