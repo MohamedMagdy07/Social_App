@@ -3,9 +3,9 @@ import {Gender} from "../../../common/lib/enum";
 
 export const RegisterSchema = z.object({
     email: z.string().email().toLowerCase().trim(),
-    userName: z.string().trim().min(2).max(25),
+    userName: z.string().trim().min(3).max(25),
     password: z.string().trim().min(6).max(16),
-    dateOfBirth: z.date().optional(),
+    dateOfBirth: z.coerce.date().optional(),
     gender: z.enum(["male", "female"]).default("male")
         .transform((gender) => gender === "male" ? Gender.MALE : Gender.FEMALE),
 }).strict();
