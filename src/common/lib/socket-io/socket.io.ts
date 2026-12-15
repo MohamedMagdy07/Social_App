@@ -113,3 +113,7 @@ export function getIO(): Server {
     if (!io) throw new Error("Socket.IO has not been initialized");
     return io;
 }
+
+export function emitToUser(userId: string, event: string, data: unknown): void {
+    io?.to(`user:${userId}`).emit(event, data);
+}

@@ -125,9 +125,14 @@ export class AuthService {
 
 
     async refreshToken(token:string) {
-        const payload = verifyToken(token) as IUserPayload;
+        let payload: IUserPayload;
+        try {
+            payload = verifyToken(token) as IUserPayload;
+        } catch {
+            throw new AppError("Invalid or expired refresh token", 401);
+        }
         const tokenId = await this.cacheProvider.get(`refreshToken:${payload.jti}`);
-        if (!tokenId) throw new AppError('Used refresh token', 400);
+        if (!tokenId) throw new AppError('Invalid or expired refresh token', 401);
 
         const jti = crypto.randomUUID();
 
@@ -156,6 +161,13 @@ export class AuthService {
 
 
         return {accessToken,refreshToken};
+    }
+
+    async revokeRefreshToken(token: string) {
+        try {
+            const payload = verifyToken(token) as IUserPayload;
+            if (payload.jti) await this.cacheProvider.delete(`refreshToken:${payload.jti}`);
+        } catch {}
     }
 
     async forgetPassword() {

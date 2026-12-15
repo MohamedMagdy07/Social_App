@@ -34,14 +34,19 @@ export class ChatController {
 
     sendDirectMessage = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const message = await this.chatService.sendDM(req.user!.id!, req.params.userId as string, req.body);
+            const userId = req.user!.id!;
+            const recipientId = req.params.userId as string;
+            const message = await this.chatService.sendDM(userId, recipientId, req.body);
+            getIO().to(`user:${recipientId}`).to(`user:${userId}`).emit("private:message", message);
             res.status(201).json({success: true, message: "Message sent successfully", data: message});
         } catch (err) { next(err); }
     };
 
     sendGroupMessage = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const message = await this.chatService.sendGroupMessage(req.user!.id!, req.params.groupId as string, req.body);
+            const groupId = req.params.groupId as string;
+            const message = await this.chatService.sendGroupMessage(req.user!.id!, groupId, req.body);
+            getIO().to(`group:${groupId}`).emit("group:message", message);
             res.status(201).json({success: true, message: "Message sent successfully", data: message});
         } catch (err) { next(err); }
     };

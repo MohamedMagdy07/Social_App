@@ -3,10 +3,16 @@ import {inject, injectable} from "tsyringe";
 import type {PostRepository} from "../repository/post.repository";
 import type {CreatePostDTO, UpdatePostDTO} from "../dto";
 import {notPostOwner, postNotFound, postsNotFound} from "../error";
+import {CommentRepository} from "../../comment/repository/comment.repository";
+import {NotificationService} from "../../notification/service/notification.service";
 
 @injectable()
 export class PostService {
-    constructor(@inject(TOKENS.PostRepository) private readonly postRepository: PostRepository) {}
+    constructor(
+        @inject(TOKENS.PostRepository) private readonly postRepository: PostRepository,
+        @inject(TOKENS.CommentRepository) private readonly commentRepository: CommentRepository,
+        @inject(TOKENS.NotificationService) private readonly notificationService: NotificationService,
+    ) {}
 
     async createPost(dto: CreatePostDTO, userId: string) {
         return await this.postRepository.create({...dto, userId});
@@ -40,6 +46,9 @@ export class PostService {
     async deletePost(id: string, userId: string) {
         const deleted = await this.postRepository.softDelete(id, userId);
         if (!deleted) throw postNotFound;
+        const commentIds = await this.commentRepository.getCommentIdsByPost(id);
+        await this.commentRepository.deleteThread(commentIds);
+        await this.notificationService.deleteForComments(commentIds);
         return deleted;
     }
 

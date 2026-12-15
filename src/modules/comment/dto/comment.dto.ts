@@ -5,7 +5,8 @@ const objectId = z.string().refine(isValidObjectId, {message: 'invalid id'});
 
 export const CreateCommentSchema = z.object({
     content: z.string().trim().min(5).max(COMMENT_CONTENT_MAX_LENGTH),
-    parentCommentId: objectId,
+    postId: objectId,
+    parentId: objectId.optional(),
 }).strict();
 export type CreateCommentDTO = z.infer<typeof CreateCommentSchema>;
 

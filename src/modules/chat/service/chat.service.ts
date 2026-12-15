@@ -20,6 +20,8 @@ export class ChatService {
     async createGroup(userId: string, data: CreateGroupDTO) {
         const users = [...new Set([...data.users, userId])];
         if (users.length < 2) throw new AppError("A group must include at least one other user", 400);
+        if (users.some(id => !Types.ObjectId.isValid(id))) throw new AppError("Invalid user ID", 400);
+        await Promise.all(users.map(id => this.userService.getUser(id)));
         return this.groupRepository.create({name: data.name, type: "group", users, roomId: randomUUID()});
     }
 

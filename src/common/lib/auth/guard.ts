@@ -12,8 +12,8 @@ export function authGuard(req: Request, _res: Response, next: NextFunction) {
     try {
         req.user = jwt.verify(token, env.jwt.secret) as IUserPayload;
         next();
-    } catch (error) {
-        next(error);
+    } catch {
+        next(new AppError("Invalid or expired token", 401));
     }
 }
 

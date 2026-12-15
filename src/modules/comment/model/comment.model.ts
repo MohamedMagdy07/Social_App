@@ -14,10 +14,15 @@ const commentSchema = new Schema<IComment>({
             ref: 'User',
             required: true,
         },
-        parentCommentId: {
+        postId: {
             type: Schema.Types.ObjectId,
             ref: 'Post',
             required: true,
+        },
+        parentId: {
+            type: Schema.Types.ObjectId,
+            ref: 'Comment',
+            default: null,
         },
         isDeleted: {
             type: Boolean,
@@ -29,5 +34,7 @@ const commentSchema = new Schema<IComment>({
         strict: true
     })
 
+commentSchema.index({postId: 1, parentId: 1, createdAt: 1});
+commentSchema.index({parentId: 1, createdAt: 1});
 
 export const Comment = model<IComment>("Comment", commentSchema);

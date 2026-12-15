@@ -23,4 +23,7 @@ export const TOKENS = {
     ChatController: Symbol('ChatController'),
     GroupRepository: Symbol('GroupRepository'),
     MessageRepository: Symbol('MessageRepository'),
+    NotificationService: Symbol('NotificationService'),
+    NotificationController: Symbol('NotificationController'),
+    NotificationRepository: Symbol('NotificationRepository'),
 }

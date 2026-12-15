@@ -10,6 +10,7 @@ import {userRouter} from "./modules/user/user.route";
 import {postRouter} from "./modules/post/post.route";
 import {commentRouter} from "./modules/comment/comment.route";
 import {chatRouter} from "./modules/chat/routes";
+import {notificationRouter} from "./modules/notification/notification.route";
 import {graphqlHandler} from "./modules/graphql";
 
 
@@ -24,6 +25,7 @@ export function createApp(){
     app.use('/posts', postRouter);
     app.use('/comments', commentRouter);
     app.use('/chat', chatRouter);
+    app.use('/notifications', notificationRouter);
     app.all('/graphql', graphqlHandler);
 
     app.use(express.static(path.join(projectRoot, "chat-app", "public")));
@@ -31,7 +33,6 @@ export function createApp(){
     app.use(globalErrorHandler);
     return app;
 }
-
 // I tried to apply and optimize every thing that I could remember we did
 // I will keep updating and checkin the assignment for points I didn't handle yet.
 // Sorry if I couldn't make it in time I will keep going on sooner than later

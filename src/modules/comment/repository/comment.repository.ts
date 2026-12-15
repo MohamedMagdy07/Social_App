@@ -11,12 +11,21 @@ export class CommentRepository extends DBAbstract<IComment> {
         super(Comment);
     }
 
-    async getCommentsByPost(postId: string) {
-        return await Comment.find({postId, isDeleted: false});
+    async getMainCommentsByPost(postId: string) {
+        return Comment.find({postId, parentId: null, isDeleted: false}).sort({createdAt: 1});
+    }
+
+    async getRepliesByParentIds(parentIds: string[]) {
+        return Comment.find({parentId: {$in: parentIds}, isDeleted: false}).sort({createdAt: 1});
     }
 
     async getCommentsByUser(userId: string) {
         return await Comment.find({userId, isDeleted: false});
+    }
+
+    async getCommentIdsByPost(postId: string) {
+        const comments = await Comment.find({postId}).select("_id");
+        return comments.map(comment => comment._id.toString());
     }
 
     async getOne(filter: QueryFilter<IComment>) {
@@ -28,15 +37,15 @@ export class CommentRepository extends DBAbstract<IComment> {
     }
 
     async updateComment(filter: QueryFilter<IComment>, data: Partial<IComment>) {
-        return await Comment.findOneAndUpdate(filter, {$set: data}, {new: true});
+        return Comment.findOneAndUpdate(filter, {$set: data}, {new: true, runValidators: true});
     }
 
-    async softDelete(id: string, userId: string) {
-        return await Comment.findOneAndUpdate(
-            {_id: id, userId, isDeleted: false},
-            {$set: {isDeleted: true}},
-            {new: true}
-        );
+    async deleteThread(commentIds: string[]) {
+        return Comment.deleteMany({_id: {$in: commentIds}});
+    }
+
+    async deleteOne(id: string) {
+        return Comment.deleteOne({_id: id});
     }
 
 }
